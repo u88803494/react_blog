@@ -5,7 +5,6 @@ import * as actionTypes from '../actionTypes';
 const adminInitState = {
   error: null,
   isLogin: false,
-  lidemyToken: null,
   profileName: null,
   show: false,
   token: null,
@@ -24,20 +23,13 @@ const adminReducer = (globalState = adminInitState, action) => {
         ...globalState,
         show: false,
       };
-    case actionTypes.LIDEMY_GOOGLE_LOGIN_FULFILLED:
+    case actionTypes.THIRD_PARTY_LOGIN_FULFILLED:
       return {
         ...globalState,
         isLogin: true,
-        lidemyToken: action.res.data.token,
-        profileName: action.thirdPartyData.additionalUserInfo.profile.family_name,
-        token: action.thirdPartyData.credential.accessToken,
-        userId: action.thirdPartyData.additionalUserInfo.profile.id,
-      };
-    case actionTypes.LIDEMY_GOOGLE_LOGIN_REJECTED:
-      return {
-        ...globalState,
-        isLogin: false,
-        error: action.err
+        profileName: action.res.additionalUserInfo.profile.family_name,
+        token: action.res.credential.accessToken,
+        userId: action.res.additionalUserInfo.profile.id,
       };
     case actionTypes.THIRD_PARTY_LOGIN_REJECTED:
       return {

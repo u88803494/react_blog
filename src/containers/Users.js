@@ -8,7 +8,6 @@ const UsersContainer = props => <Users {...props} />;
 
 const mapStateToProps = state => ({
   isLogin: state.adminState.isLogin,
-  lidemyToken: state.adminState.lidemyToken,
   profileName: state.adminState.profileName,
   show: state.adminState.show,
   token: state.adminState.token,

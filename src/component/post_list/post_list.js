@@ -81,7 +81,7 @@ const Posts = ({ /* TODO: To be a new file, name is Posts  */
       <main className="blog__posts">
         {postsListData.length
           ? <RenderPosts data={postsListData} {...{ history, isList, isLogin, showManagementWindow }} />
-          : <Spinner animation="border" />
+          : (shouldGetPosts ? <Spinner animation="border" /> : '目前沒有文章')
         }
       </main>
     </div>
