@@ -16,7 +16,6 @@ import './users.css';
 const Users = ({
   isLogin,
   getCookiesLoginState,
-  lidemyToken,
   onHide,
   profileName,
   show,
@@ -37,12 +36,12 @@ const Users = ({
     if (isLogin === true) {
       Cookies.set(
         'loginState',
-        { isLogin, profileName, token, userId, lidemyToken },
+        { isLogin, profileName, token, userId },
         { expires: 7 }
       );
       onHide();
     };
-  }, [isLogin, lidemyToken, profileName, token, userId, onHide]);
+  }, [isLogin, profileName, token, userId, onHide]);
 
   return (
     <Modal {...{ show, onHide }} >

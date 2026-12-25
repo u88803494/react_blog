@@ -15,7 +15,9 @@ const DeleteWindow = ({
   }, [submitType.button, deletePost, postId, errorDeletePost]);
 
   useEffect(() => {
-    if (shouldGetPosts) setSubmitType({ ...submitType, button: '刪除成功' });
+    if (shouldGetPosts && submitType.button !== '刪除成功') { // 已經改過就不再改，避免一直重複更新
+      setSubmitType({ ...submitType, button: '刪除成功' });
+    }
   }, [shouldGetPosts, setSubmitType, submitType]);
 
   useEffect(() => { // 有錯誤的值就顯示出來
