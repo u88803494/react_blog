@@ -3,6 +3,10 @@ import axios from 'axios';
 import Cookies from 'js-cookie';
 // end-region
 
+// region 2. Project Libraries
+import staticPosts from './staticPosts';
+// end-region
+
 // TODO: Change to use firebase
 const LIDEMY_STUDENT_URL = 'https://student-json-api.lidemy.me';
 const BLOG_PATH = '/posts';
@@ -16,9 +20,15 @@ const headers = function () {
 
 export const createPost = (post) => (axios.post(`${LIDEMY_STUDENT_URL}${BLOG_PATH}`, post, headers()));
 
-export const getPosts = () => (axios.get(`${LIDEMY_STUDENT_URL}${BLOG_PATH}?_sort=id&_order=desc`));
+// 讀取文章改用寫死在專案裡的資料，回傳格式維持跟 axios 一樣（{ data }），呼叫的地方不用改
+export const getPosts = () => (
+  Promise.resolve({ data: [...staticPosts].sort((a, b) => b.id - a.id) })
+);
 
-export const getPost = (postId) => (axios.get(`${LIDEMY_STUDENT_URL}${BLOG_PATH}/${postId}`));
+export const getPost = (postId) => {
+  const post = staticPosts.find(({ id }) => id === Number(postId)); // 網址來的 postId 是字串
+  return post ? Promise.resolve({ data: post }) : Promise.reject(new Error(`找不到文章 ${postId}`));
+};
 
 export const updatePost = (post) => (axios.put(`${LIDEMY_STUDENT_URL}${BLOG_PATH}/${post.id}`, post, headers()));
 
