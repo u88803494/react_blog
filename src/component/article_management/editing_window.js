@@ -47,7 +47,9 @@ const EditingWindow = ({
   ]);
 
   useEffect(() => {
-    if (shouldGetPosts) setSubmitType({ ...submitType, button: '傳送成功' });
+    if (shouldGetPosts && submitType.button !== '傳送成功') { // 已經改過就不再改，避免一直重複更新
+      setSubmitType({ ...submitType, button: '傳送成功' });
+    }
   }, [shouldGetPosts, submitType]);
 
   useEffect(() => {
