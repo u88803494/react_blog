@@ -23,7 +23,7 @@ const PostsHeader = ({ /* TODO: To be a new file */
         <div className="header__newpost">
           {isLogin &&
             <Button variant="outline-primary" onClick={handleShowWindows} name="create">
-              新增文章
+              新增文章
             </Button>}
         </div>
         <ButtonGroup aria-label="Basic example">

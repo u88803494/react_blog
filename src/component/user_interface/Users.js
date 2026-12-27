@@ -19,7 +19,6 @@ const Users = ({
   onHide,
   profileName,
   show,
-  token,
   thirdPartyLogin,
   thirdPartySignOut,
   userId,
@@ -28,7 +27,8 @@ const Users = ({
   useEffect(() => { // 載入 cookie
     const loginState = Cookies.get('loginState');
     if (loginState) {
-      getCookiesLoginState(JSON.parse(loginState));
+      const { isLogin, profileName, userId } = JSON.parse(loginState); // 舊 cookie 可能還有 token，不讀進來
+      getCookiesLoginState({ isLogin, profileName, userId });
     }
   }, [getCookiesLoginState]);
 
@@ -36,12 +36,12 @@ const Users = ({
     if (isLogin === true) {
       Cookies.set(
         'loginState',
-        { isLogin, profileName, token, userId },
+        { isLogin, profileName, userId },
         { expires: 7 }
       );
       onHide();
     };
-  }, [isLogin, profileName, token, userId, onHide]);
+  }, [isLogin, profileName, userId, onHide]);
 
   return (
     <Modal {...{ show, onHide }} >

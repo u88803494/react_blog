@@ -10,7 +10,6 @@ const mapStateToProps = state => ({
   isLogin: state.adminState.isLogin,
   profileName: state.adminState.profileName,
   show: state.adminState.show,
-  token: state.adminState.token,
   userId: state.adminState.userId,
 });
 

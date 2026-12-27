@@ -7,7 +7,6 @@ const adminInitState = {
   isLogin: false,
   profileName: null,
   show: false,
-  token: null,
   userId: null,
 };
 
@@ -27,9 +26,8 @@ const adminReducer = (globalState = adminInitState, action) => {
       return {
         ...globalState,
         isLogin: true,
-        profileName: action.res.additionalUserInfo.profile.family_name,
-        token: action.res.credential.accessToken,
-        userId: action.res.additionalUserInfo.profile.id,
+        profileName: action.profileName,
+        userId: action.userId,
       };
     case actionTypes.THIRD_PARTY_LOGIN_REJECTED:
       return {
