@@ -25,7 +25,15 @@
   padding: 0 30px;
 }
 
+.article__body img {
+  max-width: 100%;
+}
+
 @media screen and (max-width: 768px) {
+  .article { /* 程式碼太長時在自己的區塊內捲動，不撐開頁面 */
+    max-width: 100%;
+  }
+
   .article__meta {
     display: block;
   }

@@ -1,7 +1,7 @@
 // region 1. Platform Libraries
 import firebase from 'firebase/app';
 import React, { useEffect } from 'react';
-import { HashRouter as Router, Route } from 'react-router-dom';
+import { HashRouter as Router, Route, useHistory, useLocation } from 'react-router-dom';
 // end-region
 
 // region 2. Project Libraries
@@ -20,6 +20,17 @@ import config from './firebase/config';
 import './App.css';
 // end-region
 
+const ScrollToTop = () => { // 點連結換頁時回到最上面；上一頁（POP）維持瀏覽器記住的位置
+  const history = useHistory();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (history.action === 'PUSH') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [history, pathname]);
+
+  return null;
+};
+
 const App = () => {
   useEffect(() => { // 初始化 firebase 
     if (!firebase.apps.length) {
@@ -31,6 +42,7 @@ const App = () => {
 
   return (
     <Router>
+      <ScrollToTop />
       <div className="App">
         <Nav />
         <Users />

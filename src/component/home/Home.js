@@ -2,11 +2,12 @@ import React from 'react';
 import {
   Button, Figure, Card, CardGroup,
 } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import './home.css';
 
 
-const SeeMoreButton = ({ className, text, variant, href = "#/posts" }) => (
-  <Button variant={variant} href={href} className={className}>
+const SeeMoreButton = ({ className, text, variant, to = "/posts" }) => (
+  <Button as={Link} variant={variant} to={to} className={className}>
     {text}
     <span style={{ marginLeft: '0.5rem' }}>→</span>
   </Button>

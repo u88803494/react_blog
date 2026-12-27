@@ -20,6 +20,7 @@ class TheNavbar extends React.Component {
       positionY: window.pageYOffset,
       movedY: 0,
       isHidden: false,
+      isExpanded: false,
     };
   }
 
@@ -73,7 +74,8 @@ class TheNavbar extends React.Component {
 
     return (
       <Navbar
-        collapseOnSelect
+        expanded={this.state.isExpanded}
+        onToggle={isExpanded => this.setState({ isExpanded })}
         expand="lg"
         bg="dark"
         variant="dark"
@@ -82,7 +84,7 @@ class TheNavbar extends React.Component {
       >
         <Navbar.Brand>React-Blog</Navbar.Brand>
         <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-        <Navbar.Collapse id="responsive-navbar-nav">
+        <Navbar.Collapse id="responsive-navbar-nav" onClick={() => this.setState({ isExpanded: false })}>
           <Nav className="mr-auto">
             <Item to="/" exact text="首頁" />
             <Item to="/posts" text="文章列表" />

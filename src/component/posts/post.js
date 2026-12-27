@@ -49,22 +49,43 @@ class Post extends Component {
     super(props);
     this.state = {
       post: {},
+      isNotFound: false,
     };
   }
 
   componentDidMount() {
+    this.loadPost();
+  }
+
+  componentDidUpdate(prevProps) { // 在文章頁直接換成另一篇的網址
+    if (prevProps.match.params.postId !== this.props.match.params.postId) this.loadPost();
+  }
+
+  loadPost = () => {
     const { postId } = this.props.match.params;
     getPost(postId)
       .then((res) => {
         this.setState({
           post: res.data,
+          isNotFound: false,
         });
-      });
+      })
+      .catch(() => this.setState({ post: {}, isNotFound: true }));
   }
 
   render() {
-    const { post } = this.state;
+    const { post, isNotFound } = this.state;
     const date = new Date(post.createdAt);
+
+    if (isNotFound) {
+      return (
+        <div className="article">
+          <p>找不到這篇文章</p>
+          <ControllerButton />
+        </div>
+      );
+    }
+
     return (
       <div className="article">
         {
